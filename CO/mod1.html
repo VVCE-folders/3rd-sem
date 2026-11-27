@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Detailed Exam Answers (10 Marks)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Report-style Typography */
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: #f3f4f6; color: #1f2937; }
+        
+        .answer-container {
+            background-color: white;
+            padding: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            min-height: 80vh;
+        }
+
+        /* Headings */
+        h1.q-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #111827;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #374151;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Text Content */
+        p { margin-bottom: 1rem; line-height: 1.8; text-align: justify; }
+        
+        ul, ol { margin-bottom: 1.5rem; padding-left: 2rem; }
+        li { margin-bottom: 0.5rem; line-height: 1.7; }
+
+        /* Diagrams */
+        .diagram-box {
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            line-height: 1.2;
+            color: #334155;
+            margin: 2rem 0;
+            box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.05);
+        }
+
+        /* Math & Formulas */
+        .formula-box {
+            background-color: #eff6ff;
+            border-left: 5px solid #3b82f6;
+            padding: 1.5rem;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #1e3a8a;
+        }
+
+        /* Tables */
+        .exam-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        .exam-table th, .exam-table td {
+            border: 1px solid #d1d5db;
+            padding: 12px;
+            text-align: left;
+        }
+        .exam-table th {
+            background-color: #f3f4f6;
+            color: #111827;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        /* RTN Code */
+        .code-snip {
+            font-family: monospace;
+            font-weight: bold;
+            color: #dc2626;
+            background: #fef2f2;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row h-screen overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full md:w-80 bg-slate-900 text-slate-100 flex flex-col flex-shrink-0 z-20">
+        <div class="p-6 border-b border-slate-700 bg-slate-800">
+            <h2 class="text-xl font-bold tracking-wide">Module 1</h2>
+            <p class="text-xs text-slate-400 mt-1 uppercase">Computer Organization</p>
+        </div>
+        <div class="flex-1 overflow-y-auto p-2 space-y-1" id="nav-list">
+            <!-- Navigation Items Injected Here -->
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto relative bg-gray-100 p-4 md:p-8" id="main-scroll">
+        <div id="welcome-screen" class="flex flex-col items-center justify-center min-h-[80vh] text-center text-gray-600">
+            <div class="w-24 h-24 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-4xl font-bold mb-6">?</div>
+            <h1 class="text-3xl font-bold text-gray-800 mb-4">Detailed Exam Solutions</h1>
+            <p class="max-w-lg text-lg">Select a question from the sidebar. Each answer is formatted as a complete <b>10-mark</b> response including diagrams, derivations, and step-by-step logic.</p>
+        </div>
+
+        <div id="content-display" class="hidden answer-container">
+            <div id="dynamic-content"></div>
+        </div>
+    </main>
+
+    <script>
+        // Full 10-Mark Answer Data
+        const questions = [
+            {
+                id: 1,
+                title: "Functional Units of a Computer",
+                content: `
+                    <h1 class="q-title">Q1: Explain the Functional Units of a computer with a neat diagram.</h1>
+
+                    <h3>1. Introduction</h3>
+                    <p>A computer consists of five functionally independent main parts: Input, Memory, Arithmetic and Logic Unit (ALU), Output, and Control Unit. These units are interconnected to facilitate the processing of information.</p>
+
+                    <h3>2. Block Diagram</h3>
+                    <div class="diagram-box">
+      Information Input                 Information Output
+            |                                  ^
+            v                                  |
+   +-----------------+               +-----------------+
+   |                 |               |                 |
+   |   Input Unit    |               |   Output Unit   |
+   |                 |               |                 |
+   +--------+--------+               +--------+--------+
+            |                                 ^
+            |             Data                |
+            +---------------------------------+
+            |                                 |
+            v                                 |
+   +-----------------+               +--------+--------+
+   |                 |               |                 |
+   |   Memory Unit   |<------------->|    Processor    |
+   |                 |               | +-------------+ |
+   +-----------------+               | |     ALU     | |
+                                     | +-------------+ |
+                                     |       ^         |
+                                     |       |         |
+                                     | +-------------+ |
+                                     | | Control Unit| |
+                                     | +-------------+ |
+                                     +-----------------+
+                    </div>
+
+                    <h3>3. Detailed Explanation of Units</h3>
+                    
+                    <h4>A. Input Unit</h4>
+                    <p>The Input Unit accepts coded information from human operators or other electromechanical devices. Examples include keyboards, mice, microphones, and sensors.</p>
+                    <ul>
+                        <li><strong>Function:</strong> It converts external data into binary machine codes that the processor can understand.</li>
+                        <li><strong>Operation:</strong> When a key is pressed, the corresponding binary code is generated and stored in memory or sent to the processor.</li>
+                    </ul>
+
+                    <h4>B. Memory Unit</h4>
+                    <p>The Memory Unit stores programs (instructions) and data. It acts as a repository for information.</p>
+                    <ul>
+                        <li><strong>Primary Storage (Main Memory):</strong> Fast memory operating at electronic speeds. It is volatile (loses data when power is off). The processor reads instructions from here. It is organized into <em>words</em>, each with a unique address.</li>
+                        <li><strong>Secondary Storage:</strong> Slow, non-volatile storage (Hard Disks, SSDs) used for large data archives.</li>
+                    </ul>
+
+                    <h4>C. Arithmetic and Logic Unit (ALU)</h4>
+                    <p>The ALU is the computational hub of the computer.</p>
+                    <ul>
+                        <li><strong>Function:</strong> It performs arithmetic operations (Addition, Subtraction, Multiplication) and logical operations (AND, OR, NOT, Comparisons).</li>
+                        <li><strong>Operation:</strong> Operands are brought from memory into processor registers. The ALU processes them, and the result is stored back in a register or memory.</li>
+                    </ul>
+
+                    <h4>D. Output Unit</h4>
+                    <p>The Output Unit sends processed results to the outside world.</p>
+                    <ul>
+                        <li><strong>Function:</strong> It converts binary machine results into a human-readable format (text, graphics, sound).</li>
+                        <li><strong>Examples:</strong> Monitors, Printers, Speakers.</li>
+                    </ul>
+
+                    <h4>E. Control Unit</h4>
+                    <p>The Control Unit is the "nerve center" of the computer.</p>
+                    <ul>
+                        <li><strong>Function:</strong> It coordinates all other units. It does not process data itself; rather, it generates <em>timing signals</em>.</li>
+                        <li><strong>Operation:</strong> It fetches instructions from memory, decodes them, and issues control signals to the ALU and I/O units to execute the specific operation at the correct time.</li>
+                    </ul>
+
+                    <h3>4. Summary of Interaction</h3>
+                    <p>The Input unit feeds data to Memory. The Control unit fetches instructions from Memory, tells the ALU to process that data, and finally directs the result to the Output unit.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "Operational Concepts (PC, IR, MAR, MDR)",
+                content: `
+                    <h1 class="q-title">Q2: Explain the Basic Operational Concepts (PC, IR, MAR, MDR).</h1>
+
+                    <h3>1. Introduction</h3>
+                    <p>The activity in a computer is governed by instructions. To perform a task, the processor fetches instructions from memory one by one and executes them. This process relies on specific registers within the processor to handle addresses and data.</p>
+
+                    <h3>2. Processor-Memory Interface Diagram</h3>
+                    <div class="diagram-box">
+        PROCESSOR
+   +---------------------------------------+
+   |                                       |
+   |   +-------+        +-------+          |
+   |   |  ALU  |<-------|  MDR  |<-------->|--- Data Bus ----+
+   |   +-------+        +-------+          |                 |
+   |       ^                |              |             +--------+
+   |       |                |              |             |        |
+   |   +-------+        +-------+          |             | MAIN   |
+   |   |Control|        |  MAR  |--------->|--- Addr Bus | MEMORY |
+   |   |Unit   |        +-------+          |             |        |
+   |   +-------+                           |             |        |
+   |       |                               |             +--------+
+   |   +-------+        +-------+          |
+   |   |  IR   |        |  PC   |          |
+   |   +-------+        +-------+          |
+   |                                       |
+   +---------------------------------------+
+                    </div>
+
+                    <h3>3. Key Registers Defined</h3>
+                    
+                    <h4>Program Counter (PC)</h4>
+                    <p>The PC keeps track of the execution sequence. It holds the memory address of the <strong>next</strong> instruction to be fetched. After an instruction is fetched, the PC is automatically incremented to point to the next instruction.</p>
+
+                    <h4>Instruction Register (IR)</h4>
+                    <p>The IR holds the instruction that is <strong>currently being executed</strong>. Once fetched from memory, the instruction is stored here so the Control Unit can decode and interpret it.</p>
+
+                    <h4>Memory Address Register (MAR)</h4>
+                    <p>The MAR holds the address of the memory location to be accessed. It connects directly to the system's Address Bus. Whether reading or writing, the address must first be loaded into the MAR.</p>
+
+                    <h4>Memory Data Register (MDR)</h4>
+                    <p>The MDR acts as a buffer for data. It holds the data to be written into memory or the data read from memory. It connects to the Data Bus.</p>
+
+                    <h3>4. Example: Execution of "Add R1, LOC"</h3>
+                    <p>Consider the instruction <span class="code-snip">Add R1, LOC</span>, which adds the content of memory location LOC to Register R1.</p>
+                    <ol>
+                        <li><strong>Fetch:</strong> The PC content is transferred to MAR. A Read signal is sent. The instruction moves from Memory &rarr; MDR &rarr; IR. PC increments.</li>
+                        <li><strong>Decode:</strong> The Control Unit reads IR and understands it needs to Add data from LOC.</li>
+                        <li><strong>Operand Fetch:</strong> The address 'LOC' is sent to MAR. A Read signal is sent. The value at LOC moves from Memory &rarr; MDR.</li>
+                        <li><strong>Execute:</strong> The data in MDR is sent to the ALU. The content of R1 is sent to the ALU. The ALU adds them and stores the result back in R1.</li>
+                    </ol>
+                `
+            },
+            {
+                id: 3,
+                title: "Single Bus Structure",
+                content: `
+                    <h1 class="q-title">Q3: Explain the Single Bus Structure. Mention its advantages and disadvantages.</h1>
+
+                    <h3>1. Definition</h3>
+                    <p>A bus is a group of wires that carries information. In a <strong>Single Bus Structure</strong>, the processor, memory, and all I/O devices are connected to a common system bus that carries Data, Address, and Control signals.</p>
+
+                    <h3>2. Diagram</h3>
+                    <div class="diagram-box">
+             System Bus (Data, Address, Control)
+   <======================================================>
+       |            |              |               |
+       |            |              |               |
+   +-------+    +-------+      +-------+       +-------+
+   | Input |    | Output|      | Main  |       |       |
+   | Unit  |    | Unit  |      | Memory|       |  CPU  |
+   +-------+    +-------+      +-------+       +-------+
+                    </div>
+
+                    <h3>3. Operational Principles</h3>
+                    <ul>
+                        <li><strong>Shared Resource:</strong> Since there is only one path, only two units can actively use the bus at any given time.</li>
+                        <li><strong>Master and Slave:</strong> The device that initiates the transfer (usually the Processor) is the <em>Master</em>. The device that responds (e.g., Memory) is the <em>Slave</em>.</li>
+                        <li><strong>Arbitration:</strong> If multiple devices request the bus simultaneously, an arbitration mechanism determines who gets access.</li>
+                    </ul>
+
+                    <h3>4. Advantages</h3>
+                    <ul>
+                        <li><strong>Simplicity:</strong> It is conceptually simple and easy to implement physically.</li>
+                        <li><strong>Cost-Effective:</strong> It requires fewer wires and less complex hardware compared to multi-bus architectures.</li>
+                        <li><strong>Extensibility:</strong> New peripherals can be easily added to the system by simply connecting them to the bus lines.</li>
+                    </ul>
+
+                    <h3>5. Disadvantages</h3>
+                    <ul>
+                        <li><strong>Performance Bottleneck:</strong> The bandwidth of the single bus limits the overall system speed. While a transfer is happening (e.g., Disk to Memory), the Processor cannot use the bus to fetch instructions.</li>
+                        <li><strong>Speed Limitation:</strong> The speed of the bus is often determined by the slowest device connected to it or by the electrical propagation delay of the long bus lines.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 4,
+                title: "Basic Performance Equation",
+                content: `
+                    <h1 class="q-title">Q4: Explain the Basic Performance Equation.</h1>
+
+                    <h3>1. Performance Definition</h3>
+                    <p>The primary measure of computer performance is the <strong>Execution Time (T)</strong> required to process a given program. Higher performance means lower execution time.</p>
+
+                    <h3>2. The Basic Performance Equation</h3>
+                    <p>The total time required to execute a program is given by:</p>
+                    <div class="formula-box">
+                        T = (N × S) / R
+                    </div>
+                    <p>Where:</p>
+                    <ul class="list-disc pl-8">
+                        <li><strong>N (Instruction Count):</strong> The total number of machine instructions executed in the program.</li>
+                        <li><strong>S (CPI - Cycles Per Instruction):</strong> The average number of basic clock cycles needed to execute one instruction.</li>
+                        <li><strong>R (Clock Rate):</strong> The frequency of the processor clock in cycles per second (Hertz).</li>
+                    </ul>
+
+                    <h3>3. Detailed Analysis of Factors</h3>
+                    
+                    <h4>A. Instruction Count (N)</h4>
+                    <p>This represents the workload.
+                    <br><strong>Depends on:</strong> The nature of the source program, the efficiency of the <em>Compiler</em> (a good compiler generates fewer instructions), and the <em>Instruction Set Architecture (ISA)</em>. CISC architectures may have lower N compared to RISC.</p>
+
+                    <h4>B. Cycles Per Instruction (S)</h4>
+                    <p>This represents the efficiency of the hardware.
+                    <br><strong>Depends on:</strong> The Hardware Organization. Techniques like <em>Pipelining</em> and <em>Cache Memory</em> are used to reduce S. Ideally, in a pipelined processor, S approaches 1.</p>
+
+                    <h4>C. Clock Rate (R)</h4>
+                    <p>This represents the speed of the underlying circuitry.
+                    <br><strong>Depends on:</strong> The Semiconductor Technology (e.g., 5nm vs 14nm process). Smaller transistors switch faster, allowing higher R. However, higher R increases power consumption and heat.</p>
+
+                    <h3>4. Improving Performance</h3>
+                    <p>To improve performance (reduce T), computer architects aim to:
+                    <br>1. Reduce N (Better compilers).
+                    <br>2. Reduce S (Better pipelines).
+                    <br>3. Increase R (Better chip technology).</p>
+                `
+            },
+            {
+                id: 5,
+                title: "SPEC Rating",
+                content: `
+                    <h1 class="q-title">Q5: Explain SPEC Rating and its calculation.</h1>
+
+                    <h3>1. Introduction</h3>
+                    <p>Measuring performance using only Clock Speed (GHz) is misleading. <strong>SPEC (System Performance Evaluation Corporation)</strong> provides a standardized way to measure performance using a <em>Benchmark Suite</em>—a collection of real-world programs (compilers, spreadsheets, simulations).</p>
+
+                    <h3>2. Reference Computer</h3>
+                    <p>SPEC ratings are relative. Performance is measured by comparing the execution time on the "Computer Under Test" against a standard "Reference Computer" (e.g., a specific Sun SPARC station).</p>
+
+                    <h3>3. The Formula</h3>
+                    <p>The SPEC rating for a single program is:</p>
+                    <div class="formula-box">
+                        SPEC<sub>i</sub> = (Time on Reference) / (Time on Test Computer)
+                    </div>
+                    <p>If the rating is 50, the test computer is 50 times faster than the reference machine for that task.</p>
+
+                    <h3>4. Overall SPEC Rating (Geometric Mean)</h3>
+                    <p>Since the benchmark suite contains multiple programs ($n$), we need a single number to summarize the performance. The <strong>Geometric Mean</strong> is used:</p>
+                    <div class="formula-box">
+                        SPEC Rating = ( Π SPEC<sub>i</sub> ) <sup>1/n</sup>
+                    </div>
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>Π</strong> denotes the product of all individual ratings.</li>
+                        <li><strong>n</strong> is the total number of programs in the suite.</li>
+                    </ul>
+
+                    <h3>5. Why Geometric Mean?</h3>
+                    <p>The Arithmetic Mean is not suitable for averaging ratios or normalized numbers. The Geometric Mean provides a consistent measure regardless of which machine is chosen as the reference. It also ensures that a single outlier (one program running extremely fast) does not skew the overall score disproportionately.</p>
+                `
+            },
+            {
+                id: 6,
+                title: "Problem: Performance Calculation",
+                content: `
+                    <h1 class="q-title">Q6: Numerical Problem on Performance.</h1>
+
+                    <p><strong>Problem Statement:</strong><br>
+                    Two computers, A and B, are executing a scientific simulation program.<br>
+                    <strong>Computer A:</strong> Clock Rate = 2 GHz, Average CPI = 1.5<br>
+                    <strong>Computer B:</strong> Clock Rate = 2.5 GHz, Average CPI = 2.0<br>
+                    The program executes <strong>10<sup>9</sup> instructions</strong> (N) on both machines.<br>
+                    <strong>(a)</strong> Calculate the execution time for both.<br>
+                    <strong>(b)</strong> Which computer is faster and by how much?</p>
+
+                    <h3>Solution</h3>
+
+                    <h4>Given Data:</h4>
+                    <ul>
+                        <li>Instruction Count (N) = 10<sup>9</sup></li>
+                        <li><strong>Machine A:</strong> R<sub>A</sub> = 2 × 10<sup>9</sup> Hz, S<sub>A</sub> = 1.5</li>
+                        <li><strong>Machine B:</strong> R<sub>B</sub> = 2.5 × 10<sup>9</sup> Hz, S<sub>B</sub> = 2.0</li>
+                    </ul>
+
+                    <h4>Step 1: Calculate Execution Time for Computer A</h4>
+                    <p>Formula: T = (N × S) / R</p>
+                    <div class="formula-box">
+                        T<sub>A</sub> = (10<sup>9</sup> × 1.5) / (2 × 10<sup>9</sup>)<br>
+                        T<sub>A</sub> = 1.5 / 2<br>
+                        T<sub>A</sub> = <strong>0.75 seconds</strong>
+                    </div>
+
+                    <h4>Step 2: Calculate Execution Time for Computer B</h4>
+                    <div class="formula-box">
+                        T<sub>B</sub> = (10<sup>9</sup> × 2.0) / (2.5 × 10<sup>9</sup>)<br>
+                        T<sub>B</sub> = 2.0 / 2.5<br>
+                        T<sub>B</sub> = <strong>0.80 seconds</strong>
+                    </div>
+
+                    <h4>Step 3: Comparison</h4>
+                    <p>Computer A takes 0.75s, while Computer B takes 0.80s.<br>
+                    Since T<sub>A</sub> < T<sub>B</sub>, <strong>Computer A is faster</strong>.</p>
+
+                    <h4>Step 4: Speedup Factor</h4>
+                    <p>Speedup = Time<sub>old</sub> / Time<sub>new</sub> (or Slower / Faster)</p>
+                    <div class="formula-box">
+                        Ratio = T<sub>B</sub> / T<sub>A</sub> = 0.80 / 0.75 = <strong>1.066</strong>
+                    </div>
+
+                    <h3>Conclusion</h3>
+                    <p>Computer A is <strong>1.066 times (or 6.6%) faster</strong> than Computer B, despite Computer B having a higher clock speed. This demonstrates that clock speed alone does not determine performance; CPI is equally critical.</p>
+                `
+            },
+            {
+                id: 7,
+                title: "Big Endian & Little Endian",
+                content: `
+                    <h1 class="q-title">Q7: Explain Big Endian and Little Endian with memory maps.</h1>
+
+                    <h3>1. Byte Addressability</h3>
+                    <p>In modern computers, memory is organized as a sequence of bytes. A "Word" usually consists of 4 bytes (32 bits). If a word is stored at address <strong>A</strong>, it occupies bytes at <strong>A, A+1, A+2, A+3</strong>.</p>
+
+                    <h3>2. The Problem</h3>
+                    <p>Consider a 32-bit integer with the Hex value: <strong>0x44332211</strong>.<br>
+                    <strong>MSB (Most Significant Byte):</strong> 44<br>
+                    <strong>LSB (Least Significant Byte):</strong> 11<br>
+                    We want to store this at Word Address <strong>1000</strong>.</p>
+
+                    <h3>3. Big Endian Assignment</h3>
+                    <p>In Big Endian systems, the <strong>Most Significant Byte (Big End)</strong> is stored at the <strong>lowest</strong> memory address.</p>
+                    <div class="diagram-box">
+   Memory Map (Big Endian)
+   -----------------------
+   Address      Data Content
+   -------      ------------
+   1000         44   (MSB)
+   1001         33
+   1002         22
+   1003         11   (LSB)
+                    </div>
+                    <p><em>Used by: IBM Mainframes, TCP/IP Networks.</em></p>
+
+                    <h3>4. Little Endian Assignment</h3>
+                    <p>In Little Endian systems, the <strong>Least Significant Byte (Little End)</strong> is stored at the <strong>lowest</strong> memory address.</p>
+                    <div class="diagram-box">
+   Memory Map (Little Endian)
+   --------------------------
+   Address      Data Content
+   -------      ------------
+   1000         11   (LSB)
+   1001         22
+   1002         33
+   1003         44   (MSB)
+                    </div>
+                    <p><em>Used by: Intel x86 (PCs), ARM (configurable).</em></p>
+
+                    <h3>5. Key Takeaway</h3>
+                    <p>Neither is inherently better. However, when transferring data between machines (e.g., over the internet), we must ensure both sides agree on the format, or "Byte Swapping" is required.</p>
+                `
+            },
+            {
+                id: 8,
+                title: "Memory Locations & Byte Addressability",
+                content: `
+                    <h1 class="q-title">Q8: Explain Memory Locations, Addresses, and Byte Addressability.</h1>
+
+                    <h3>1. Memory Organization</h3>
+                    <p>Memory consists of millions of storage cells, each capable of storing 1 bit. To make access efficient, these bits are handled in groups called <strong>words</strong>.</p>
+
+                    <h3>2. Addresses</h3>
+                    <p>To access a specific word, we need a unique name or <strong>Address</strong>.
+                    <br>If the address bus has <strong>k</strong> bits, the memory can have <strong>2<sup>k</sup></strong> addressable locations.</p>
+                    <ul>
+                        <li>Example: A 24-bit address bus can address 2<sup>24</sup> = 16,777,216 locations (16 MB).</li>
+                    </ul>
+
+                    <h3>3. Word Length</h3>
+                    <p>The number of bits in a word is the <strong>Word Length</strong>. Typical values are 16, 32, or 64 bits. This determines the size of the data bus and registers.</p>
+
+                    <h3>4. Byte Addressability</h3>
+                    <p>Most modern computers assign successive addresses to individual <strong>Bytes (8 bits)</strong> rather than full words. This allows efficient processing of text characters.</p>
+                    <ul>
+                        <li><strong>Alignment:</strong> A 32-bit word occupies 4 consecutive bytes.</li>
+                        <li><strong>Addresses:</strong> If the word length is 32 bits, word addresses are typically 0, 4, 8, 12... (multiples of 4). Accessing a word at address 3 might cause an "Alignment Error" on some processors.</li>
+                    </ul>
+
+                    <h3>5. Diagram: Memory Words</h3>
+                    <div class="diagram-box">
+   Addr    Byte 0   Byte 1   Byte 2   Byte 3
+   ----    ------   ------   ------   ------
+   0       [    32-bit Word 0 Content      ]
+   4       [    32-bit Word 1 Content      ]
+   8       [    32-bit Word 2 Content      ]
+                    </div>
+                `
+            },
+            {
+                id: 9,
+                title: "Instruction Formats (3, 2, 1 Address)",
+                content: `
+                    <h1 class="q-title">Q9: Explain Three, Two, and One address instructions with examples.</h1>
+
+                    <h3>1. Introduction</h3>
+                    <p>Instruction sets differ by the number of operands specified in the command. We will analyze the operation: <strong>C &larr; A + B</strong> (Add A and B, store in C).</p>
+
+                    <h3>2. Three-Address Instructions</h3>
+                    <p>The instruction explicitly specifies the Destination and two Sources.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">Opcode Dest, Src1, Src2</span></li>
+                        <li><strong>Example:</strong> <span class="code-snip">ADD C, A, B</span></li>
+                        <li><strong>Operation:</strong> Memory[C] &larr; Memory[A] + Memory[B]</li>
+                        <li><strong>Pros:</strong> A single instruction performs the complete task.</li>
+                        <li><strong>Cons:</strong> The instruction word is very long because it must hold three memory addresses.</li>
+                    </ul>
+
+                    <h3>3. Two-Address Instructions</h3>
+                    <p>One operand serves as both a Source and the Destination.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">Opcode Dest, Src</span></li>
+                        <li><strong>Example:</strong><br>
+                        <span class="code-snip">MOVE C, A</span> (Copy A to C)<br>
+                        <span class="code-snip">ADD C, B</span> (Add B to C)</li>
+                        <li><strong>Operation:</strong> C &larr; C + B</li>
+                        <li><strong>Pros:</strong> Shorter instruction length than 3-address.</li>
+                        <li><strong>Cons:</strong> The original content of the destination is destroyed. Requires more instructions to perform C = A + B without destroying A.</li>
+                    </ul>
+
+                    <h3>4. One-Address Instructions</h3>
+                    <p>Uses an implicit register called the <strong>Accumulator (ACC)</strong>.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">Opcode Src</span></li>
+                        <li><strong>Example:</strong><br>
+                        <span class="code-snip">LOAD A</span> (ACC &larr; A)<br>
+                        <span class="code-snip">ADD B</span> (ACC &larr; ACC + B)<br>
+                        <span class="code-snip">STORE C</span> (C &larr; ACC)</li>
+                        <li><strong>Pros:</strong> Very short instruction format (only one address needed).</li>
+                        <li><strong>Cons:</strong> The program length (number of instructions) increases significantly.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 10,
+                title: "Straight-Line Sequencing",
+                content: `
+                    <h1 class="q-title">Q10: Explain Straight-Line Sequencing with a diagram.</h1>
+
+                    <h3>1. Concept</h3>
+                    <p>Straight-line sequencing refers to the execution of instructions in a strictly sequential order. The processor assumes that the next instruction to be executed is located at the memory address immediately following the current one.</p>
+
+                    <h3>2. Role of Program Counter (PC)</h3>
+                    <p>The PC holds the address of the next instruction.
+                    <br>During the <strong>Fetch</strong> phase, after an instruction is read, the PC is automatically incremented by the length of the instruction (usually 4 bytes for a 32-bit machine).</p>
+
+                    <h3>3. Example: C = A + B</h3>
+                    <p>Consider a machine where instructions are 4 bytes long. The program starts at address <strong>i</strong>.</p>
+
+                    <h3>4. Memory Map Diagram</h3>
+                    <div class="diagram-box">
+   Address     Contents              Explanation
+   -------     ----------------      --------------------------
+   i           Move R0, A            ; Fetch Operand A into R0
+   i+4         Add  R0, B            ; Add Operand B to R0
+   i+8         Move C, R0            ; Store Result in C
+   ...
+   A           [ Data Value A ]
+   B           [ Data Value B ]
+   C           [ Data Value C ]
+                    </div>
+
+                    <h3>5. Execution Flow</h3>
+                    <ol>
+                        <li>Processor fetches instruction at <strong>i</strong>. PC becomes <strong>i+4</strong>. Executes Move.</li>
+                        <li>Processor fetches instruction at <strong>i+4</strong>. PC becomes <strong>i+8</strong>. Executes Add.</li>
+                        <li>Processor fetches instruction at <strong>i+8</strong>. PC becomes <strong>i+12</strong>. Executes Move.</li>
+                    </ol>
+                    <p>This sequential flow continues until a branching instruction is encountered.</p>
+                `
+            },
+            {
+                id: 11,
+                title: "Branching and Loops",
+                content: `
+                    <h1 class="q-title">Q11: Explain Branching and Loops with an example.</h1>
+
+                    <h3>1. The Need for Branching</h3>
+                    <p>Straight-line sequencing is insufficient for repetitive tasks (Loops) or decision making (If-Else). <strong>Branch instructions</strong> allow the processor to load the PC with a non-sequential address called the <em>Branch Target</em>.</p>
+
+                    <h3>2. Example: Adding N Numbers</h3>
+                    <p>To add a list of N numbers, we cannot write "ADD" N times. We use a loop structure.</p>
+
+                    <h3>3. Assembly Logic</h3>
+                    <div class="diagram-box">
+   Program Loop:
+   -------------
+         Move R1, N          ; R1 acts as a Counter
+         Clear R0            ; R0 is the Sum Accumulator
+         Move R2, ADDR       ; R2 is a Pointer to the list
+         
+   LOOP: Add R0, (R2)        ; Add number pointed by R2 to Sum
+         Add R2, #4          ; Point to next number
+         Dec R1              ; Decrement Counter
+         Branch>0 LOOP       ; Conditional Branch
+         
+         Move SUM, R0        ; Store final result
+                    </div>
+
+                    <h3>4. Detailed Explanation</h3>
+                    <ul>
+                        <li><strong>Initialization:</strong> Registers are set up. R1 gets the count, R2 gets the address of the first number.</li>
+                        <li><strong>Loop Body:</strong> The instruction <span class="code-snip">Add R0, (R2)</span> performs the addition. <span class="code-snip">Add R2, #4</span> moves the pointer to the next word.</li>
+                        <li><strong>Condition Check:</strong> <span class="code-snip">Dec R1</span> reduces the count. The ALU updates the 'Z' (Zero) and 'N' (Negative) flags.</li>
+                        <li><strong>Branch:</strong> The instruction <span class="code-snip">Branch>0 LOOP</span> checks the flags. If R1 is still positive, the PC is updated to the address of 'LOOP' (Backward Jump). If R1 is 0, the branch is not taken, and the PC increments normally to the next line (Store).</li>
+                    </ul>
+                `
+            },
+            {
+                id: 12,
+                title: "Condition Codes (Status Register)",
+                content: `
+                    <h1 class="q-title">Q12: Explain Condition Code Flags (N, Z, V, C).</h1>
+
+                    <h3>1. Status Register</h3>
+                    <p>The processor maintains a Status Register (or Condition Code Register) that contains 1-bit flags. These flags are updated automatically by the ALU after arithmetic or logical operations.</p>
+
+                    <h3>2. The Four Standard Flags</h3>
+                    <table class="exam-table">
+                        <tr>
+                            <th>Flag</th>
+                            <th>Name</th>
+                            <th>Description & Logic</th>
+                        </tr>
+                        <tr>
+                            <td><strong>N</strong></td>
+                            <td>Negative</td>
+                            <td>Set to 1 if the result of the operation is <strong>Negative</strong>.
+                            <br><em>Logic:</em> Equal to the Most Significant Bit (MSB) of the result.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Z</strong></td>
+                            <td>Zero</td>
+                            <td>Set to 1 if the result of the operation is <strong>Zero</strong>.
+                            <br><em>Logic:</em> If all bits of result are 0, Z=1. Else Z=0.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>V</strong></td>
+                            <td>Overflow</td>
+                            <td>Set to 1 if <strong>Arithmetic Overflow</strong> occurs. This means the result is too large to fit in the register (using signed arithmetic).
+                            <br><em>Logic:</em> XOR of carry-in and carry-out of MSB.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C</strong></td>
+                            <td>Carry</td>
+                            <td>Set to 1 if a <strong>Carry-out</strong> occurs from the MSB. Used for unsigned arithmetic and large numbers.</td>
+                        </tr>
+                    </table>
+
+                    <h3>3. Example Usage</h3>
+                    <p>Instruction: <span class="code-snip">CMP R1, R2</span> (Compare R1 and R2).
+                    <br>Internally, this performs <strong>R1 - R2</strong> but discards the result, only updating flags.</p>
+                    <ul>
+                        <li>If R1 = R2, result is 0 &rarr; <strong>Z = 1</strong>.</li>
+                        <li>If R1 < R2, result is negative &rarr; <strong>N = 1</strong>.</li>
+                        <li>A subsequent instruction like <span class="code-snip">BEQ</span> (Branch if Equal) simply checks if Z==1.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 13,
+                title: "Addressing Modes: Immediate, Register, Direct",
+                content: `
+                    <h1 class="q-title">Q13: Explain Immediate, Register, and Absolute Addressing Modes.</h1>
+
+                    <h3>1. Definition</h3>
+                    <p>Addressing Modes determine how the Effective Address (EA) of an operand is calculated. They allow flexibility in accessing data.</p>
+
+                    <h3>2. Immediate Mode</h3>
+                    <p>The operand is specified explicitly within the instruction.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">#Value</span></li>
+                        <li><strong>Example:</strong> <span class="code-snip">ADD R1, #200</span></li>
+                        <li><strong>Operation:</strong> The value 200 is added to R1.</li>
+                        <li><strong>Pros:</strong> Extremely fast (no memory access needed).</li>
+                        <li><strong>Cons:</strong> Limited range (determined by instruction bits); value is constant.</li>
+                    </ul>
+
+                    <h3>3. Register Mode</h3>
+                    <p>The operand is the content of a processor register.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">Ri</span></li>
+                        <li><strong>Example:</strong> <span class="code-snip">ADD R1, R2</span></li>
+                        <li><strong>Operation:</strong> <span class="code-snip">EA = Ri</span>. Content of R2 is added to R1.</li>
+                        <li><strong>Pros:</strong> Very fast; Short instruction (few bits to specify register).</li>
+                        <li><strong>Cons:</strong> Number of registers is limited.</li>
+                    </ul>
+
+                    <h3>4. Absolute (Direct) Mode</h3>
+                    <p>The instruction contains the explicit memory address of the operand.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">LOC</span></li>
+                        <li><strong>Example:</strong> <span class="code-snip">LOAD R1, 1000</span></li>
+                        <li><strong>Operation:</strong> <span class="code-snip">EA = 1000</span>. Value at memory 1000 is loaded.</li>
+                        <li><strong>Use Case:</strong> Accessing global variables whose addresses are known at compile time.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 14,
+                title: "Addressing Modes: Indirect & Index",
+                content: `
+                    <h1 class="q-title">Q14: Explain Indirect and Index Addressing Modes.</h1>
+
+                    <h3>1. Indirect Mode</h3>
+                    <p>The instruction specifies a register (or memory location) that <em>contains</em> the address of the operand. It is a pointer.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">(Ri)</span></li>
+                        <li><strong>Example:</strong> <span class="code-snip">LOAD R2, (R1)</span></li>
+                        <li><strong>Effective Address (EA):</strong> <span class="code-snip">[R1]</span></li>
+                        <li><strong>Scenario:</strong>
+                            <br>R1 contains 1000.
+                            <br>Memory[1000] contains 50.
+                            <br>The instruction loads 50 into R2.</li>
+                        <li><strong>Use Case:</strong> Pointers, Passing parameters by reference.</li>
+                    </ul>
+
+                    <h3>2. Index Mode</h3>
+                    <p>The Effective Address is generated by adding a constant offset to the contents of a register.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">X(Ri)</span></li>
+                        <li><strong>Example:</strong> <span class="code-snip">LOAD R2, 20(R1)</span></li>
+                        <li><strong>Effective Address (EA):</strong> <span class="code-snip">[R1] + X</span></li>
+                        <li><strong>Scenario:</strong>
+                            <br>R1 holds the base address of an Array.
+                            <br>20 is the displacement (offset) to a specific element.
+                            <br>Processor calculates Base + 20 to find the data.</li>
+                        <li><strong>Use Case:</strong> Accessing Arrays and Structs efficiently.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 15,
+                title: "Addressing Modes: Relative & Auto",
+                content: `
+                    <h1 class="q-title">Q15: Explain Relative and Auto-Increment/Decrement Modes.</h1>
+
+                    <h3>1. Relative Mode</h3>
+                    <p>A special case of Index mode where the <strong>Program Counter (PC)</strong> acts as the index register.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">Label</span></li>
+                        <li><strong>Effective Address (EA):</strong> <span class="code-snip">[PC] + Offset</span></li>
+                        <li><strong>Operation:</strong> The offset is a signed number relative to the current instruction address.</li>
+                        <li><strong>Use Case:</strong> Branch instructions. It makes code "Relocatable" (code can be moved in memory without breaking jumps).</li>
+                    </ul>
+
+                    <h3>2. Auto-Increment Mode</h3>
+                    <p>Similar to Register Indirect, but the register is automatically incremented <em>after</em> access.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">(Ri)+</span></li>
+                        <li><strong>Operation:</strong>
+                            <br>1. Access operand at address [Ri].
+                            <br>2. Increment Ri: <span class="code-snip">Ri &larr; Ri + size</span> (e.g., +4 for words).</li>
+                        <li><strong>Use Case:</strong> Stepping through arrays in a loop smoothly.</li>
+                    </ul>
+
+                    <h3>3. Auto-Decrement Mode</h3>
+                    <p>The register is decremented <em>before</em> access.</p>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">-(Ri)</span></li>
+                        <li><strong>Operation:</strong>
+                            <br>1. Decrement Ri: <span class="code-snip">Ri &larr; Ri - size</span>.
+                            <br>2. Access operand at new address [Ri].</li>
+                        <li><strong>Use Case:</strong> Pushing items onto a Stack.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 16,
+                title: "Internal Execution: Load (Control Sequence)",
+                content: `
+                    <h1 class="q-title">Q16: Explain the internal execution of "Load R2, (R1)".</h1>
+
+                    <p><strong>Instruction:</strong> <span class="code-snip">Load R2, (R1)</span>
+                    <br><strong>Meaning:</strong> Fetch data from memory address pointed to by R1, store in R2.
+                    <br><strong>Architecture:</strong> Single Bus.</p>
+
+                    <h3>Control Sequence Table</h3>
+                    <table class="exam-table">
+                        <tr>
+                            <th width="10%">Step</th>
+                            <th width="50%">Control Signals</th>
+                            <th width="40%">Explanation</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td><span class="code-snip">PC_out, MAR_in, Read, Select4, Add, Z_in</span></td>
+                            <td><strong>Fetch 1:</strong> Move PC to MAR. Start Read. Add 4 to PC value in ALU. Store result in Z.</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><span class="code-snip">Z_out, PC_in, Y_in, WMFC</span></td>
+                            <td><strong>Fetch 2:</strong> Update PC from Z. Wait for Memory Function Complete.</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><span class="code-snip">MDR_out, IR_in</span></td>
+                            <td><strong>Fetch 3:</strong> Instruction arrives in MDR. Move to IR for decoding.</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><span class="code-snip">R1_out, MAR_in, Read</span></td>
+                            <td><strong>Decode/Exec:</strong> Move address from R1 to MAR. Issue Read signal.</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><span class="code-snip">R1_out, WMFC</span></td>
+                            <td><strong>Wait:</strong> Wait for memory to provide data. (R1_out keeps bus active/dummy).</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><span class="code-snip">MDR_out, R2_in, End</span></td>
+                            <td><strong>Completion:</strong> Data arrives in MDR. Move to R2. End instruction.</td>
+                        </tr>
+                    </table>
+
+                    <h3>Detailed Explanation</h3>
+                    <ul>
+                        <li><strong>Steps 1-3 (Fetch Phase):</strong> These are common to all instructions. The instruction is brought from memory to IR, and PC is incremented.</li>
+                        <li><strong>Step 4:</strong> The control unit decodes the instruction. Seeing <span class="code-snip">(R1)</span>, it drives the content of R1 onto the bus and latches it into MAR to start a memory read.</li>
+                        <li><strong>Step 6:</strong> Once the memory responds, the data is available in MDR. It is gated onto the bus and latched into R2.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 17,
+                title: "Assembly Language & Directives",
+                content: `
+                    <h1 class="q-title">Q17: Explain Assembly Language and Assembler Directives.</h1>
+
+                    <h3>1. Assembly Language</h3>
+                    <p>Assembly is a low-level language that uses mnemonics (like ADD, MOV, SUB) to represent machine instructions. It is specific to the processor architecture.</p>
+
+                    <h3>2. Assembler Directives</h3>
+                    <p>Directives are special commands in the source code that are directed to the <strong>Assembler software</strong>, not the processor. They do not get translated into machine code; instead, they help organize the memory and define data.</p>
+
+                    <h3>3. Common Directives</h3>
+                    
+                    <h4>A. ORIGIN (OR G)</h4>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">ORIGIN 1000</span></li>
+                        <li><strong>Function:</strong> Tells the assembler to place the code/data that follows starting at memory address 1000.</li>
+                    </ul>
+
+                    <h4>B. EQU (Equate)</h4>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">MAX EQU 200</span></li>
+                        <li><strong>Function:</strong> Defines a symbolic name for a constant value. Wherever 'MAX' appears in the code, the assembler replaces it with '200'. Improves readability.</li>
+                    </ul>
+
+                    <h4>C. DATAWORD (DW)</h4>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">N: DATAWORD 50</span></li>
+                        <li><strong>Function:</strong> Allocates 4 bytes (one word) of memory at label 'N' and initializes it with the value 50.</li>
+                    </ul>
+
+                    <h4>D. RESERVE</h4>
+                    <ul>
+                        <li><strong>Syntax:</strong> <span class="code-snip">ARRAY: RESERVE 100</span></li>
+                        <li><strong>Function:</strong> Reserves a block of 100 bytes of memory for future use (e.g., an array) but does not initialize it.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 18,
+                title: "Subroutines (Stacks & Frames)",
+                content: `
+                    <h1 class="q-title">Q18: Explain Subroutines and Parameter Passing using Stacks.</h1>
+
+                    <h3>1. Subroutines</h3>
+                    <p>A subroutine is a block of code designed to perform a specific task. It is invoked using the <span class="code-snip">CALL</span> instruction and terminated using <span class="code-snip">RET</span> (Return).</p>
+
+                    <h3>2. The Role of the Stack</h3>
+                    <p>The Stack is a Last-In-First-Out (LIFO) memory structure used to handle function calls. A special register, the <strong>Stack Pointer (SP)</strong>, points to the top of the stack.</p>
+
+                    <h3>3. Parameter Passing (The Stack Frame)</h3>
+                    <p>When a subroutine is called, a "Frame" of data is pushed onto the stack to pass information. A typical stack frame contains:</p>
+                    <ol>
+                        <li><strong>Parameters:</strong> The actual data values needed by the subroutine.</li>
+                        <li><strong>Return Address:</strong> The address where execution must resume after the subroutine ends.</li>
+                        <li><strong>Saved Registers:</strong> Copies of processor registers (like R0, R1) so the subroutine can use them without overwriting the caller's data.</li>
+                        <li><strong>Local Variables:</strong> Variables used only inside the subroutine.</li>
+                    </ol>
+
+                    <h3>4. Execution Flow</h3>
+                    <ul>
+                        <li><strong>CALL:</strong> Pushes the Return Address onto the stack. Updates PC to Subroutine address.</li>
+                        <li><strong>Subroutine:</strong> Uses Frame Pointer (FP) to read parameters from the stack. Executes task.</li>
+                        <li><strong>RETURN:</strong> Pops the Return Address from the stack into the PC. Execution resumes at the caller.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 19,
+                title: "Internal Execution: Add R1, R3",
+                content: `
+                    <h1 class="q-title">Q19: Explain the internal execution of "Add R1, R3".</h1>
+
+                    <p><strong>Instruction:</strong> <span class="code-snip">Add R1, R3</span>
+                    <br><strong>Operation:</strong> <span class="code-snip">R3 &larr; R1 + R3</span>
+                    <br><strong>Type:</strong> Register-to-Register Arithmetic.</p>
+
+                    <h3>Control Sequence Table</h3>
+                    <table class="exam-table">
+                        <tr>
+                            <th width="10%">Step</th>
+                            <th width="50%">Control Signals</th>
+                            <th width="40%">Explanation</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td><span class="code-snip">PC_out, MAR_in, Read, Select4, Add, Z_in</span></td>
+                            <td><strong>Fetch 1:</strong> Address to MAR. Read. PC+4 to Z.</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><span class="code-snip">Z_out, PC_in, Y_in, WMFC</span></td>
+                            <td><strong>Fetch 2:</strong> Update PC. Wait for Instruction.</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><span class="code-snip">MDR_out, IR_in</span></td>
+                            <td><strong>Fetch 3:</strong> Load Instruction into IR.</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><span class="code-snip">R1_out, A_in</span></td>
+                            <td><strong>Execute 1:</strong> Move first operand (R1) to ALU Input A.</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><span class="code-snip">R3_out, SelectB, Add, Z_in</span></td>
+                            <td><strong>Execute 2:</strong> Move second operand (R3) to Bus. ALU Selects Bus as Input B. Performs Add. Result to Z.</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><span class="code-snip">Z_out, R3_in, End</span></td>
+                            <td><strong>Completion:</strong> Move result from Z back to R3. End.</td>
+                        </tr>
+                    </table>
+
+                    <h3>Key Detail: Single Bus Constraint</h3>
+                    <p>Notice Steps 4 and 5. In a single bus architecture, we cannot move R1 and R3 to the ALU simultaneously.
+                    <br>First, R1 is moved to a temporary latch (A_in).
+                    <br>Then, R3 is placed on the bus, and the ALU adds the latched value (A) and the bus value (B).</p>
+                `
+            },
+            {
+                id: 20,
+                title: "Internal Execution: Add M (One-Address)",
+                content: `
+                    <h1 class="q-title">Q20: Explain the execution of One-Address instruction "ADD M".</h1>
+
+                    <p><strong>Instruction:</strong> <span class="code-snip">ADD M</span>
+                    <br><strong>Operation:</strong> <span class="code-snip">ACC &larr; ACC + Memory[M]</span>
+                    <br><strong>Context:</strong> Implicit usage of Accumulator (ACC) register.</p>
+
+                    <h3>Control Sequence Table</h3>
+                    <table class="exam-table">
+                        <tr>
+                            <th>Step</th>
+                            <th>Control Signals</th>
+                            <th>Explanation</th>
+                        </tr>
+                        <tr>
+                            <td>1-3</td>
+                            <td>(Standard Fetch Sequence)</td>
+                            <td>Fetch Instruction into IR.</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><span class="code-snip">IR_addr_out, MAR_in, Read</span></td>
+                            <td><strong>Decode:</strong> Extract the address 'M' from the instruction (in IR) and send to MAR. Issue Read.</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><span class="code-snip">WMFC</span></td>
+                            <td><strong>Wait:</strong> Wait for memory to retrieve data M.</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><span class="code-snip">MDR_out, Add, ACC_in</span></td>
+                            <td><strong>Execute:</strong> Data M arrives in MDR. Send to ALU. ALU adds MDR to current ACC value. Result stored back in ACC.</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><span class="code-snip">End</span></td>
+                            <td><strong>End:</strong> Complete.</td>
+                        </tr>
+                    </table>
+
+                    <h3>Analysis</h3>
+                    <p>This instruction requires two memory accesses:
+                    <br>1. Fetch the instruction itself.
+                    <br>2. Fetch the operand at address M.</p>
+                `
+            }
+        ];
+
+        // UI Logic
+        const navList = document.getElementById('nav-list');
+        const contentDisplay = document.getElementById('content-display');
+        const dynamicContent = document.getElementById('dynamic-content');
+        const welcomeScreen = document.getElementById('welcome-screen');
+
+        function renderNav() {
+            questions.forEach(q => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left px-4 py-3 text-sm text-gray-300 hover:bg-slate-700 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500 focus:outline-none focus:bg-slate-800";
+                btn.innerHTML = `<span class="font-bold text-slate-500 mr-2">Q${q.id}</span> ${q.title.split(':')[0]}`;
+                btn.onclick = () => loadQuestion(q.id);
+                navList.appendChild(btn);
+            });
+        }
+
+        function loadQuestion(id) {
+            const q = questions.find(item => item.id === id);
+            if(!q) return;
+
+            welcomeScreen.classList.add('hidden');
+            contentDisplay.classList.remove('hidden');
+            dynamicContent.innerHTML = q.content;
+            
+            // Scroll to top
+            document.getElementById('main-scroll').scrollTop = 0;
+        }
+
+        renderNav();
+
+    </script>
+</body>
+</html>
